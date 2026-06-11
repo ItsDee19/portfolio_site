@@ -1,0 +1,341 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   01 · DESIGN TOKENS  (feature/setup)
+   Dark-first "ops console" identity:
+   deep charcoal-navy base · electric cyan primary ·
+   violet secondary · amber used only for live/status accents.
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --bg: #0b0f15;
+  --bg-2: #0e141d;
+  --glass: rgba(148, 170, 200, 0.05);
+  --glass-strong: rgba(148, 170, 200, 0.09);
+  --line: rgba(148, 170, 200, 0.14);
+  --line-strong: rgba(148, 170, 200, 0.26);
+
+  /* Ink */
+  --text: #e9eff6;
+  --muted: #97a4b8;
+  --faint: #5f6c80;
+
+  /* Accents */
+  --cyan: #45e3e0;
+  --cyan-soft: rgba(69, 227, 224, 0.14);
+  --violet: #8f7bff;
+  --violet-soft: rgba(143, 123, 255, 0.14);
+  --amber: #f4b860;
+
+  /* Type */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Scale & rhythm */
+  --radius: 14px;
+  --radius-lg: 20px;
+  --wrap: 1120px;
+  --nav-h: 68px;
+}
+
+/* ============================================================
+   02 · BASE / RESET
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--cyan);
+  color: #06211f;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle custom scrollbar in dark UI */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #232c3a;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f3a4c;
+}
+
+/* ============================================================
+   03 · ATMOSPHERE — gradient field + film grain  (feature/setup)
+   Two fixed radial glows (cyan / violet) sit behind everything;
+   an SVG-noise overlay adds the grain texture on top.
+   ============================================================ */
+.site {
+  position: relative;
+  min-height: 100vh;
+}
+
+.site::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(720px 480px at 12% -6%, rgba(69, 227, 224, 0.09), transparent 64%),
+    radial-gradient(820px 560px at 96% 14%, rgba(143, 123, 255, 0.1), transparent 62%),
+    radial-gradient(900px 700px at 50% 118%, rgba(69, 227, 224, 0.05), transparent 60%),
+    var(--bg);
+}
+
+/* Film grain: inline SVG turbulence, fixed over the whole page */
+.site::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   04 · LAYOUT PRIMITIVES
+   ============================================================ */
+.wrap {
+  width: min(var(--wrap), 100% - 48px);
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding: 110px 0;
+}
+
+.section--alt {
+  background: linear-gradient(180deg, transparent, rgba(14, 20, 29, 0.7) 18% 82%, transparent);
+}
+
+/* Section heading: "GET /route" eyebrow encodes the API-builder identity */
+.sec-head {
+  margin-bottom: 56px;
+  max-width: 640px;
+}
+
+.sec-head__route {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sec-head__method {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.sec-head__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.sec-head__lede {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 16.5px;
+}
+
+/* ============================================================
+   05 · BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(120deg, var(--cyan), #37bdf0);
+  color: #04201f;
+  box-shadow: 0 8px 28px -10px rgba(69, 227, 224, 0.55);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -10px rgba(69, 227, 224, 0.7);
+}
+
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  color: var(--text);
+  backdrop-filter: blur(6px);
+}
+
+.btn--ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   06 · NAV  (layout shell)
+   ============================================================ */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.nav--scrolled {
+  background: rgba(11, 15, 21, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+}
+
+.nav__logo-dot {
+  color: var(--cyan);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.nav__link:hover {
+  color: var(--cyan);
+  background: var(--glass);
+}
+
+/* ============================================================
+   07 · FOOTER  (layout shell)
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 34px 0 38px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer__sig {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.footer__sig a {
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.footer__sig a:hover {
+  color: var(--cyan);
+}
