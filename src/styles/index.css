@@ -672,3 +672,145 @@ button {
     display: none;
   }
 }
+
+/* ============================================================
+   11 · SCROLL REVEAL  (feature/about — reused site-wide)
+   `--d` per element gives lists their stagger.
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0ms);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   12 · ABOUT  (feature/about)
+   ============================================================ */
+.about__grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about__portrait {
+  margin: 0;
+  padding: 26px 26px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+}
+
+.about__avatar {
+  width: 100%;
+  height: auto;
+}
+
+.about__status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.about__status-key {
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.about__status-val {
+  color: var(--amber);
+}
+
+.about__body p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 16.5px;
+  max-width: 62ch;
+}
+
+.about__facts {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.about__fact {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15.5px;
+  color: var(--text);
+}
+
+.about__fact-tick {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+/* Highlight reel — factual numbers from the resume */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 64px 0 0;
+}
+
+.about__stat {
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.about__stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+.about__stat-value {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  background: linear-gradient(110deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about__stat-label {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
