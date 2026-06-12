@@ -8,7 +8,13 @@ import { skills } from '../data/resume.js'
  */
 export default function Skills() {
   return (
-    <section className="section skills" id="skills">
+    <section className="section section--clip skills" id="skills">
+      <div
+        className="ambient ambient--violet"
+        data-parallax="0.08"
+        style={{ width: 480, height: 480, top: -160, right: -180 }}
+        aria-hidden="true"
+      />
       <div className="wrap">
         <SectionHeading
           route="skills"

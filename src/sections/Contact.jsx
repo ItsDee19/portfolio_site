@@ -29,7 +29,13 @@ export default function Contact() {
   }
 
   return (
-    <section className="section contact" id="contact">
+    <section className="section section--clip contact" id="contact">
+      <div
+        className="ambient ambient--cyan"
+        data-parallax="0.06"
+        style={{ width: 520, height: 520, bottom: -240, left: -200 }}
+        aria-hidden="true"
+      />
       <div className="wrap">
         <SectionHeading
           route="contact"
