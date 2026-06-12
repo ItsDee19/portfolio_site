@@ -4,6 +4,7 @@ import Cursor from './components/Cursor.jsx'
 import Splash from './components/Splash.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
+import Skills from './sections/Skills.jsx'
 import useRevealObserver from './hooks/useReveal.js'
 
 /**
@@ -21,6 +22,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
+        <Skills />
       </main>
       <Footer />
     </div>
