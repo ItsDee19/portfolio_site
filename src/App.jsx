@@ -7,6 +7,7 @@ import About from './sections/About.jsx'
 import Skills from './sections/Skills.jsx'
 import Experience from './sections/Experience.jsx'
 import Projects from './sections/Projects.jsx'
+import Education from './sections/Education.jsx'
 import useRevealObserver from './hooks/useReveal.js'
 
 /**
@@ -27,6 +28,7 @@ export default function App() {
         <Skills />
         <Experience />
         <Projects />
+        <Education />
       </main>
       <Footer />
     </div>

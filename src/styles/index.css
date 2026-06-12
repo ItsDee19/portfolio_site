@@ -1243,3 +1243,103 @@ button {
   font-size: 11.5px;
   color: var(--faint);
 }
+
+/* ============================================================
+   16 · EDUCATION  (feature/education)
+   ============================================================ */
+.edu__card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+  align-items: center;
+  max-width: 760px;
+  padding: 30px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.edu__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+.edu__crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80px 80px at 30% 20%, rgba(69, 227, 224, 0.14), transparent 70%),
+    rgba(11, 15, 21, 0.5);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.edu__crest-sub {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+.edu__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+}
+
+.edu__degree {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.edu__school {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.edu__meta {
+  text-align: right;
+}
+
+.edu__period {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.edu__score {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 11px;
+  border: 1px solid rgba(143, 123, 255, 0.45);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--violet);
+}
+
+.edu__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 56ch;
+}
