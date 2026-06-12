@@ -5,6 +5,7 @@ import Splash from './components/Splash.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
 import Skills from './sections/Skills.jsx'
+import Experience from './sections/Experience.jsx'
 import useRevealObserver from './hooks/useReveal.js'
 
 /**
@@ -23,6 +24,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <Experience />
       </main>
       <Footer />
     </div>
