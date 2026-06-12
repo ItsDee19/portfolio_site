@@ -339,3 +339,336 @@ button {
 .footer__sig a:hover {
   color: var(--cyan);
 }
+
+/* ============================================================
+   08 · HERO  (feature/hero)
+   Full-viewport console: prompt line, display name, typewriter,
+   status chips, CTAs, particle constellation behind it all.
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + 48px) 0 96px;
+  overflow: hidden;
+}
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Soft colour orbs floating behind the constellation */
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.hero__orb--cyan {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -90px;
+  background: rgba(69, 227, 224, 0.13);
+}
+
+.hero__orb--violet {
+  width: 540px;
+  height: 540px;
+  bottom: -220px;
+  left: -160px;
+  background: rgba(143, 123, 255, 0.12);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__prompt {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.hero__prompt-user {
+  color: var(--cyan);
+}
+
+.hero__prompt-path {
+  color: var(--violet);
+  margin-right: 0.6ch;
+}
+
+.hero__name {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(54px, 10.5vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.hero__name-accent {
+  background: linear-gradient(110deg, var(--cyan) 10%, var(--violet) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  min-height: 30px; /* keeps layout steady while the text retypes */
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 2.4vw, 21px);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hero__type-prefix {
+  color: var(--cyan);
+}
+
+.hero__caret {
+  width: 11px;
+  height: 1.25em;
+  background: var(--cyan);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero__lede {
+  max-width: 560px;
+  margin: 0 0 26px;
+  font-size: 17.5px;
+  color: var(--muted);
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 38px;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.hero__chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 0 rgba(244, 184, 96, 0.5);
+  animation: chip-pulse 2.2s ease-out infinite;
+}
+
+@keyframes chip-pulse {
+  70% {
+    box-shadow: 0 0 0 9px rgba(244, 184, 96, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 184, 96, 0);
+  }
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 0.25s ease;
+}
+
+.hero__scroll:hover {
+  color: var(--cyan);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 44px;
+  background: var(--line-strong);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform: translateY(-100%);
+  animation: scroll-drip 2s ease-in-out infinite;
+}
+
+@keyframes scroll-drip {
+  60% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ============================================================
+   09 · SPLASH  (feature/hero)
+   ============================================================ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.splash--leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash__mark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 46px;
+}
+
+.splash__mark span {
+  color: var(--cyan);
+}
+
+.splash__boot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.splash__bar {
+  width: 180px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.splash__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  animation: splash-load 1.15s ease forwards;
+}
+
+@keyframes splash-load {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   10 · CUSTOM CURSOR  (feature/hero — desktop, fine pointers only)
+   ============================================================ */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor input,
+.has-custom-cursor textarea {
+  cursor: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--cyan);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(69, 227, 224, 0.55);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    margin 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cursor-ring--active {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: var(--cyan);
+  background: rgba(69, 227, 224, 0.08);
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
