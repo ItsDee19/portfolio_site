@@ -3,12 +3,16 @@ import Footer from './components/Footer.jsx'
 import Cursor from './components/Cursor.jsx'
 import Splash from './components/Splash.jsx'
 import Hero from './sections/Hero.jsx'
+import About from './sections/About.jsx'
+import useRevealObserver from './hooks/useReveal.js'
 
 /**
  * Layout shell. Each portfolio section is developed on its own
  * feature branch and registered inside <main> as it lands.
  */
 export default function App() {
+  useRevealObserver()
+
   return (
     <div className="site" id="top">
       <Splash />
@@ -16,6 +20,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <About />
       </main>
       <Footer />
     </div>
