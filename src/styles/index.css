@@ -905,3 +905,142 @@ button {
   color: var(--cyan);
   box-shadow: 0 6px 18px -8px rgba(69, 227, 224, 0.5);
 }
+
+/* ============================================================
+   14 · EXPERIENCE  (feature/experience)
+   ============================================================ */
+.xp__timeline {
+  position: relative;
+  margin: 0;
+  padding: 6px 0 6px 34px;
+  list-style: none;
+}
+
+/* the rail */
+.xp__timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet) 60%, transparent);
+  opacity: 0.55;
+}
+
+.xp__item {
+  position: relative;
+  padding-bottom: 34px;
+}
+
+.xp__item:last-child {
+  padding-bottom: 0;
+}
+
+.xp__node {
+  position: absolute;
+  left: -34px;
+  top: 26px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+
+.xp__node::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.xp__item--current .xp__node::after {
+  animation: chip-pulse 2.2s ease-out infinite;
+  box-shadow: 0 0 0 0 rgba(69, 227, 224, 0.5);
+}
+
+.xp__card {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.xp__card:hover {
+  transform: translateX(4px);
+  border-color: var(--line-strong);
+}
+
+.xp__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+}
+
+.xp__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.005em;
+}
+
+.xp__company {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.xp__period {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.xp__badge {
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(244, 184, 96, 0.45);
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.xp__bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.xp__bullet {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.xp__bullet::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-family: var(--font-mono);
+}
