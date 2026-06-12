@@ -10,6 +10,7 @@ import Projects from './sections/Projects.jsx'
 import Education from './sections/Education.jsx'
 import Contact from './sections/Contact.jsx'
 import useRevealObserver from './hooks/useReveal.js'
+import useParallax from './hooks/useParallax.js'
 
 /**
  * Layout shell. Each portfolio section is developed on its own
@@ -17,6 +18,7 @@ import useRevealObserver from './hooks/useReveal.js'
  */
 export default function App() {
   useRevealObserver()
+  useParallax()
 
   return (
     <div className="site" id="top">
