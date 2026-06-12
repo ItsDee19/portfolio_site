@@ -22,6 +22,9 @@ export default function App() {
 
   return (
     <div className="site" id="top">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Splash />
       <Cursor />
       <Nav />

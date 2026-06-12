@@ -1863,3 +1863,24 @@ body.menu-open {
     align-items: flex-start;
   }
 }
+
+/* ============================================================
+   20 · A11Y / FINAL POLISH  (feature/seo-performance)
+   ============================================================ */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 120;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--cyan);
+  color: #04201f;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
