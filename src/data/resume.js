@@ -12,9 +12,14 @@ export const profile = {
   company: 'Blue Yonder',
   location: 'Hyderabad, India',
   email: 'academicsdeepak@gmail.com',
+  phone: '+91 63704 52469',
+  phoneHref: 'tel:+916370452469',
   github: 'https://github.com/ItsDee19',
   githubHandle: 'ItsDee19',
   linkedin: 'https://www.linkedin.com/in/deepak-sahu-9ab150214',
+  // Downloadable CV lives in /public; base-aware path resolved at use site.
+  resumeFile: 'Deepak-Sahu-Resume.pdf',
+  availability: 'Open to backend & platform roles',
   // Roles cycled by the hero typewriter
   taglines: [
     'Backend & Microservices Engineer',
@@ -23,7 +28,7 @@ export const profile = {
     'Docker & Kubernetes Practitioner',
   ],
   summary:
-    'Software developer with production experience building Java and Spring Boot microservices, managing container infrastructure with Docker and Kubernetes, and developing full-stack web applications. Comfortable owning backend services end-to-end and shipping in agile, cross-functional teams.',
+    'Software engineer with production experience shipping Java and Spring Boot microservices across a 12-service warehouse platform. I upgraded a live runtime with zero downtime, automated manual operations from days to minutes, and lifted throughput on critical data paths — fluent across Docker, Kubernetes, CI/CD and both SQL and NoSQL databases.',
 }
 
 /* Quick, factual numbers pulled from the resume — used in About highlights. */
@@ -79,7 +84,7 @@ export const experience = [
       'Drove the Java 21 → Java 25 upgrade across all 12 backend services in the Warehouse Execution Systems platform, serving live production customers — dependency updates, API compatibility fixes, staged regression and integration suites — shipped on schedule with no production incidents or downtime.',
       'Migrated Dockerfiles and base container images across all 12 backend services during a runtime upgrade; standardised build configurations, fixed broken image layers, and validated builds so CI/CD pipelines stayed green across regional Kubernetes clusters.',
       'Created the BotVendor API set for the Warehouse Service, replacing a manual script-based process for registering automated vendors — bulk create, update and delete of vendor configurations, cutting onboarding time from days to minutes.',
-      'Added the Master Filter Type and Master Filter Key APIs, letting clients filter warehouse records by attributes such as size, location and configuration type — defined the data model, wrote the REST contracts and verified behaviour with tests.',
+      'Designed the Master Filter Type and Master Filter Key APIs that let clients filter warehouse records by size, location and configuration type, removing 5 recurring manual lookups — defined the data model, wrote the REST contracts and verified behaviour with tests.',
       'Developed core warehouse management features in Java and Spring Boot, deployed with Docker and Kubernetes across multiple regional environments.',
     ],
   },
@@ -90,8 +95,8 @@ export const experience = [
     location: 'Hyderabad, India',
     current: false,
     bullets: [
-      'Resolved functional and UI defects in the Warehouse Management Systems dashboard — broken interactions, incorrect data rendering and monitoring display issues — restoring expected behaviour for internal users.',
-      'Shipped bug fixes and improvements across inbound indexing and outbound workflow services (Java, Spring Boot), contributing to roughly 10% higher throughput on critical data processing paths.',
+      'Resolved 3 dashboard defects across 2 sprints in the Warehouse Management System — restoring broken interactions, incorrect data rendering and monitoring displays for internal users.',
+      'Increased data-processing throughput by roughly 10% by shipping fixes across the inbound indexing and outbound workflow services (Java, Spring Boot).',
       'Owned independent tickets throughout the internship, took part in code reviews and sprint planning, and joined on-call rotations with full-time engineers.',
     ],
   },

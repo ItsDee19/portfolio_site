@@ -1,9 +1,14 @@
 # Deepak Sahu — Portfolio
 
-Personal portfolio of **Deepak Sahu** — Software Developer at Blue Yonder (Java & Spring Boot
+Personal portfolio of **Deepak Sahu** — Software Engineer at Blue Yonder (Java & Spring Boot
 microservices, Docker/Kubernetes, full-stack web). Dark-mode-first single-page site with an
 "ops console" identity: terminal-prompt hero, API-route section headers, particle constellation,
 glassmorphism cards and scroll-driven motion.
+
+**Futuristic interaction layer:** an animated aurora + blueprint-grid backdrop, a scroll-progress
+beam, scrollspy nav with a downloadable résumé, pointer-reactive **3D tilt + spotlight** cards,
+magnetic call-to-action buttons, a hero HUD impact strip and an RGB-split glitch on the name —
+all gated behind `prefers-reduced-motion` and fine-pointer media queries.
 
 **Stack:** React 18 · Vite · Tailwind CSS v4 · vanilla CSS design tokens — no UI kit, no tracker, no backend.
 
@@ -49,12 +54,15 @@ developed independently, and merged back with a `--no-ff` merge commit; `dev` me
 
 ```
 src/
-  components/   Nav, Footer, Cursor, Splash, ParticleField, SectionHeading
+  components/   Nav, Footer, Cursor, Splash, ParticleField, ScrollProgress, SectionHeading
   sections/     Hero, About, Skills, Experience, Projects, Education, Contact
-  hooks/        useTypewriter, useReveal, useParallax
+  hooks/        useTypewriter, useReveal, useParallax, useTilt, useMagnetic, useScrollSpy
   data/         resume.js — single source of truth for all site content
   styles/       index.css — tokens + every section's styles, in build order
+public/         Deepak-Sahu-Resume.pdf (linked from the nav + hero), favicon, robots.txt
 ```
 
 All copy lives in `src/data/resume.js`; update the resume there and every section follows.
+The interaction hooks are mounted once from `App.jsx` and operate on `[data-tilt]`,
+`[data-magnetic]` and `[data-reveal]` attributes, so sections stay declarative.
 Motion respects `prefers-reduced-motion` throughout.

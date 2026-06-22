@@ -36,7 +36,9 @@ export default function Cursor() {
 
     // grow the ring over anything interactive
     const onOver = (e) => {
-      const interactive = e.target.closest('a, button, input, textarea, [data-cursor]')
+      const interactive = e.target.closest(
+        'a, button, input, select, textarea, summary, [role="button"], [data-cursor]',
+      )
       ring.classList.toggle('cursor-ring--active', Boolean(interactive))
     }
 

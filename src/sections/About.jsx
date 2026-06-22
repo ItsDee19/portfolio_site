@@ -17,7 +17,7 @@ export default function About() {
         />
 
         <div className="about__grid">
-          <figure className="about__portrait" data-reveal>
+          <figure className="about__portrait" data-reveal data-tilt>
             <svg
               className="about__avatar"
               viewBox="0 0 220 220"
@@ -88,7 +88,13 @@ export default function About() {
 
         <dl className="about__stats">
           {highlights.map((h, i) => (
-            <div className="about__stat" key={h.label} data-reveal style={{ '--d': `${i * 90}ms` }}>
+            <div
+              className="about__stat"
+              key={h.label}
+              data-reveal
+              data-tilt
+              style={{ '--d': `${i * 90}ms` }}
+            >
               <dt className="about__stat-value">{h.value}</dt>
               <dd className="about__stat-label">{h.label}</dd>
             </div>

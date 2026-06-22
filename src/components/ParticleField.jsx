@@ -5,29 +5,21 @@ import { useEffect, useRef } from 'react'
  * - particle count scales with viewport area (capped)
  * - nearby particles get connected with faint lines
  * - the pointer gently attracts connections
- * - honours prefers-reduced-motion (renders a single static frame)
+ * - honors prefers-reduced-motion (renders a single static frame)
  */
 export default function ParticleField() {
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const ctx = canvas.getContext('2d')
+    const parent = canvas?.parentElement
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !parent || !ctx) return undefined
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
     let particles = []
     const mouse = { x: -9999, y: -9999 }
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const { offsetWidth: w, offsetHeight: h } = canvas.parentElement
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      canvas.style.width = `${w}px`
-      canvas.style.height = `${h}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      seed(w, h)
-    }
 
     const seed = (w, h) => {
       const count = Math.min(72, Math.floor((w * h) / 16000))
@@ -40,25 +32,36 @@ export default function ParticleField() {
       }))
     }
 
-    const draw = () => {
-      const w = canvas.parentElement.offsetWidth
-      const h = canvas.parentElement.offsetHeight
-      ctx.clearRect(0, 0, w, h)
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const { offsetWidth: width, offsetHeight: height } = parent
+      canvas.width = width * dpr
+      canvas.height = height * dpr
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      seed(width, height)
+    }
 
-      for (const p of particles) {
-        p.x += p.vx
-        p.y += p.vy
-        if (p.x < 0 || p.x > w) p.vx *= -1
-        if (p.y < 0 || p.y > h) p.vy *= -1
+    const draw = () => {
+      const width = parent.offsetWidth
+      const height = parent.offsetHeight
+      ctx.clearRect(0, 0, width, height)
+
+      for (const particle of particles) {
+        particle.x += particle.vx
+        particle.y += particle.vy
+        if (particle.x < 0 || particle.x > width) particle.vx *= -1
+        if (particle.y < 0 || particle.y > height) particle.vy *= -1
+
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2)
         ctx.fillStyle = 'rgba(69, 227, 224, 0.5)'
         ctx.fill()
       }
 
-      // connect close pairs (and the pointer) with fading lines
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
+      for (let i = 0; i < particles.length; i += 1) {
+        for (let j = i + 1; j < particles.length; j += 1) {
           const a = particles[i]
           const b = particles[j]
           const dist = Math.hypot(a.x - b.x, a.y - b.y)
@@ -71,9 +74,10 @@ export default function ParticleField() {
             ctx.stroke()
           }
         }
-        const md = Math.hypot(particles[i].x - mouse.x, particles[i].y - mouse.y)
-        if (md < 150) {
-          ctx.strokeStyle = `rgba(69, 227, 224, ${0.22 * (1 - md / 150)})`
+
+        const distToMouse = Math.hypot(particles[i].x - mouse.x, particles[i].y - mouse.y)
+        if (distToMouse < 150) {
+          ctx.strokeStyle = `rgba(69, 227, 224, ${0.22 * (1 - distToMouse / 150)})`
           ctx.beginPath()
           ctx.moveTo(particles[i].x, particles[i].y)
           ctx.lineTo(mouse.x, mouse.y)
@@ -84,12 +88,13 @@ export default function ParticleField() {
       if (!reduced) raf = requestAnimationFrame(draw)
     }
 
-    const onMove = (e) => {
+    const onPointerMove = (event) => {
       const rect = canvas.getBoundingClientRect()
-      mouse.x = e.clientX - rect.left
-      mouse.y = e.clientY - rect.top
+      mouse.x = event.clientX - rect.left
+      mouse.y = event.clientY - rect.top
     }
-    const onLeave = () => {
+
+    const onPointerLeave = () => {
       mouse.x = -9999
       mouse.y = -9999
     }
@@ -97,14 +102,14 @@ export default function ParticleField() {
     resize()
     draw()
     window.addEventListener('resize', resize)
-    canvas.parentElement.addEventListener('mousemove', onMove)
-    canvas.parentElement.addEventListener('mouseleave', onLeave)
+    parent.addEventListener('pointermove', onPointerMove)
+    parent.addEventListener('pointerleave', onPointerLeave)
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
-      canvas.parentElement?.removeEventListener('mousemove', onMove)
-      canvas.parentElement?.removeEventListener('mouseleave', onLeave)
+      parent.removeEventListener('pointermove', onPointerMove)
+      parent.removeEventListener('pointerleave', onPointerLeave)
     }
   }, [])
 

@@ -44,6 +44,7 @@ export default function Projects() {
               key={project.name}
               style={{ '--d': `${i * 70}ms` }}
               tabIndex={0}
+              data-tilt
             >
               <div className="proj-card__top">
                 <h3 className="proj-card__name">{project.name}</h3>

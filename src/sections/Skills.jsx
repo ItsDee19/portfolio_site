@@ -28,8 +28,10 @@ export default function Skills() {
               className="skill-card"
               key={group.category}
               data-reveal
+              data-tilt
               style={{ '--d': `${gi * 70}ms` }}
             >
+              <span className="skill-card__sheen" aria-hidden="true" />
               <h3 className="skill-card__cmd">
                 <span className="skill-card__dollar">$</span> ls skills/
                 {group.category.toLowerCase().replace(/\s+/g, '-')}

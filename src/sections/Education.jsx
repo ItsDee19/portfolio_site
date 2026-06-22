@@ -14,7 +14,7 @@ export default function Education() {
           lede="Four years of engineering fundamentals before the clusters and the code."
         />
 
-        <article className="edu__card" data-reveal>
+        <article className="edu__card" data-reveal data-tilt>
           <div className="edu__crest" aria-hidden="true">
             <span>NIT</span>
             <span className="edu__crest-sub">RKL</span>
