@@ -1,149 +1,68 @@
 import { useState } from 'react'
-import SectionHeading from '../components/SectionHeading.jsx'
 import { profile } from '../data/resume.js'
 
-const SOCIALS = [
-  { key: 'github', label: 'github.com/ItsDee19', href: profile.github },
-  { key: 'linkedin', label: 'linkedin.com/in/deepak-sahu', href: profile.linkedin },
-  { key: 'email', label: profile.email, href: `mailto:${profile.email}` },
-  { key: 'phone', label: profile.phone, href: profile.phoneHref },
-]
-
-const isInternal = (key) => key === 'email' || key === 'phone'
-
-/**
- * Contact - "POST /contact" form + socials.
- * The form needs no backend: submitting composes a pre-filled email to
- * Deepak in the visitor's own mail app (a serverless-friendly default -
- * swap the handler for a form service endpoint if one is added later).
- */
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [composed, setComposed] = useState(false)
+  const [errors, setErrors] = useState({})
 
-  const update = (field) => (e) => {
-    const { value } = e.target
-    setSent(false)
-    setForm((current) => ({ ...current, [field]: value }))
+  function compose(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    const issues = {}
+    if (!fields.get('name').trim()) issues.name = 'Enter your name.'
+    if (!form.elements.email.validity.valid) issues.email = 'Enter a valid email address.'
+    if (!fields.get('message').trim()) issues.message = 'Write a message to include in your draft.'
+    setErrors(issues)
+    const first = Object.keys(issues)[0]
+    if (first) {
+      form.elements[first].focus()
+      return
+    }
+    const subject = encodeURIComponent('Portfolio enquiry from ' + fields.get('name').trim())
+    const body = encodeURIComponent(fields.get('message').trim() + '\n\n' + fields.get('name').trim() + ' (' + fields.get('email').trim() + ')')
+    window.location.href = 'mailto:' + profile.email + '?subject=' + subject + '&body=' + body
+    setComposed(true)
   }
 
-  const submit = (e) => {
-    e.preventDefault()
+  function fieldProps(name) {
+    return {
+      name,
+      required: true,
+      'aria-invalid': errors[name] ? true : undefined,
+      'aria-describedby': errors[name] ? name + '-error' : undefined,
+    }
+  }
 
-    const name = form.name.trim()
-    const email = form.email.trim()
-    const message = form.message.trim()
-    if (!name || !email || !message) return
-
-    const subject = encodeURIComponent(`Portfolio contact - ${name}`)
-    const body = encodeURIComponent(`${message}\n\n- ${name} (${email})`)
-    window.location.assign(`mailto:${profile.email}?subject=${subject}&body=${body}`)
-    setSent(true)
+  function errorText(name) {
+    return errors[name] && <span className="field-error" id={name + '-error'}>{errors[name]}</span>
   }
 
   return (
-    <section className="section section--clip contact" id="contact">
-      <div
-        className="ambient ambient--cyan"
-        data-parallax="0.06"
-        style={{ width: 520, height: 520, bottom: -240, left: -200 }}
-        aria-hidden="true"
-      />
-      <div className="wrap">
-        <SectionHeading
-          route="contact"
-          method="POST"
-          title="Let's build something"
-          lede="Open to interesting backend, full-stack and platform work. The inbox is monitored."
-        />
-
-        <div className="contact__grid">
-          <div className="contact__aside" data-reveal>
-            <p className="contact__pitch">
-              Whether it's a role, a project or a question about something on this site - send it
-              over. Based in {profile.location} (IST, UTC+5:30).
-            </p>
-
-            <ul className="contact__socials">
-              {SOCIALS.map((social) => (
-                <li key={social.key}>
-                  <a
-                    className="contact__social"
-                    href={social.href}
-                    target={isInternal(social.key) ? undefined : '_blank'}
-                    rel={isInternal(social.key) ? undefined : 'noopener noreferrer'}
-                    data-tilt
-                  >
-                    <span className="contact__social-key">{social.key}</span>
-                    <span className="contact__social-val">{social.label}</span>
-                    <span className="contact__social-arrow" aria-hidden="true">
-                      &rarr;
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <section className="contact" id="contact">
+      <div className="wrap contact-grid">
+        <div>
+          <p className="kicker"><span className="signal" aria-hidden="true" /> Contact</p>
+          <h2>Get in touch<span className="period">.</span></h2>
+          <p>{profile.availability}.</p>
+          <a className="contact-email" href={'mailto:' + profile.email}>{profile.email} <span aria-hidden="true">↗</span></a>
+          <div className="socials">
+            <a href={profile.github}>GitHub ↗</a><a href={profile.linkedin}>LinkedIn ↗</a><a href={profile.phoneHref}>{profile.phone}</a>
           </div>
-
-          <form className="contact__form" data-reveal style={{ '--d': '120ms' }} onSubmit={submit}>
-            <div className="field">
-              <label className="field__label" htmlFor="contact-name">
-                name
-              </label>
-              <input
-                id="contact-name"
-                className="field__input"
-                type="text"
-                required
-                autoComplete="name"
-                placeholder="Ada Lovelace"
-                value={form.name}
-                onChange={update('name')}
-              />
-            </div>
-
-            <div className="field">
-              <label className="field__label" htmlFor="contact-email">
-                email
-              </label>
-              <input
-                id="contact-email"
-                className="field__input"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@company.com"
-                value={form.email}
-                onChange={update('email')}
-              />
-            </div>
-
-            <div className="field">
-              <label className="field__label" htmlFor="contact-message">
-                message
-              </label>
-              <textarea
-                id="contact-message"
-                className="field__input field__input--area"
-                required
-                rows={5}
-                placeholder="Tell me about the role or the problem..."
-                value={form.message}
-                onChange={update('message')}
-              />
-            </div>
-
-            <button className="btn btn--primary contact__send" type="submit">
-              Send message <span aria-hidden="true">&nearr;</span>
-            </button>
-
-            <p className="contact__hint" role="status">
-              {sent
-                ? 'Draft opened in your email app - hit send there and it lands in my inbox.'
-                : 'Submitting opens a pre-filled email in your mail app.'}
-            </p>
-          </form>
         </div>
+        <form noValidate onSubmit={compose} onChange={event => {
+          setComposed(false)
+          const name = event.target.name
+          if (errors[name]) setErrors(current => ({ ...current, [name]: undefined }))
+        }}>
+          <div className="sender">
+            <label>Name<input {...fieldProps('name')} autoComplete="name" />{errorText('name')}</label>
+            <label>Email<input {...fieldProps('email')} type="email" autoComplete="email" />{errorText('email')}</label>
+          </div>
+          <label>Message<textarea className="message-input resize-none" rows="3" {...fieldProps('message')} />{errorText('message')}</label>
+          <button className="button" type="submit">Compose email <span aria-hidden="true">↗</span></button>
+          <p className="form-hint" role="status">{composed ? 'Continue in your email app, or use the email address here.' : 'Opens a draft in your email app.'}</p>
+        </form>
       </div>
     </section>
   )

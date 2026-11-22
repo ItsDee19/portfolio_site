@@ -105,6 +105,10 @@ export const experience = [
 export const projects = [
   {
     name: 'Avlys AI',
+    order: 3,
+    edition: 'avlys',
+    category: 'Campaign platform',
+    outcome: '100+ campaigns managed',
     role: 'Lead Developer · Jun 2025 — Aug 2025',
     blurb:
       'Full-stack platform for creating and managing 100+ AI-generated marketing campaigns, with live tracking dashboards and automated content generation.',
@@ -121,6 +125,10 @@ export const projects = [
   },
   {
     name: 'BotVendor API Suite',
+    order: 2,
+    edition: 'vendor',
+    category: 'Warehouse automation',
+    outcome: 'Days to minutes for onboarding',
     role: 'Professional work · Blue Yonder',
     blurb:
       'API set that replaced a manual, script-based process for registering automated vendors in the Warehouse Service.',
@@ -136,6 +144,10 @@ export const projects = [
   },
   {
     name: 'Java 25 Platform Upgrade',
+    order: 1,
+    edition: 'runtime',
+    category: 'Runtime migration',
+    outcome: '12 services upgraded with zero downtime',
     role: 'Professional work · Blue Yonder',
     blurb:
       'Java 21 → 25 upgrade across all 12 backend services of a live Warehouse Execution Systems platform.',
@@ -151,6 +163,10 @@ export const projects = [
   },
   {
     name: 'Container Runtime Migration',
+    order: 4,
+    edition: 'container',
+    category: 'Container infrastructure',
+    outcome: '12 services on updated base images',
     role: 'Professional work · Blue Yonder',
     blurb:
       'Dockerfile and base-image migration across 12 backend services during a runtime upgrade.',
@@ -166,6 +182,10 @@ export const projects = [
   },
   {
     name: 'Master Filter APIs',
+    order: 5,
+    edition: 'filter',
+    category: 'Data access',
+    outcome: '5 manual lookups removed',
     role: 'Professional work · Blue Yonder',
     blurb:
       'Filter Type and Filter Key APIs that let clients query warehouse records by attributes such as size, location and configuration type.',

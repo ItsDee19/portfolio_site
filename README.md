@@ -1,14 +1,9 @@
 # Deepak Sahu — Portfolio
 
 Personal portfolio of **Deepak Sahu** — Software Engineer at Blue Yonder (Java & Spring Boot
-microservices, Docker/Kubernetes, full-stack web). Dark-mode-first single-page site with an
-"ops console" identity: terminal-prompt hero, API-route section headers, particle constellation,
-glassmorphism cards and scroll-driven motion.
-
-**Futuristic interaction layer:** an animated aurora + blueprint-grid backdrop, a scroll-progress
-beam, scrollspy nav with a downloadable résumé, pointer-reactive **3D tilt + spotlight** cards,
-magnetic call-to-action buttons, a hero HUD impact strip and an RGB-split glitch on the name —
-all gated behind `prefers-reduced-motion` and fine-pointer media queries.
+microservices, Docker/Kubernetes, full-stack web). The opening illustration depicts a warehouse
+storage rack and conveyor. A filterable project index, experience record, downloadable résumé
+and email contact form follow. Project and role details open with a click or keyboard activation.
 
 **Stack:** React 18 · Vite · Tailwind CSS v4 · vanilla CSS design tokens — no UI kit, no tracker, no backend.
 
@@ -54,15 +49,13 @@ developed independently, and merged back with a `--no-ff` merge commit; `dev` me
 
 ```
 src/
-  components/   Nav, Footer, Cursor, Splash, ParticleField, ScrollProgress, SectionHeading
+  components/   Navigation, footer and warehouse illustration
   sections/     Hero, About, Skills, Experience, Projects, Education, Contact
-  hooks/        useTypewriter, useReveal, useParallax, useTilt, useMagnetic, useScrollSpy
   data/         resume.js — single source of truth for all site content
   styles/       index.css — tokens + every section's styles, in build order
 public/         Deepak-Sahu-Resume.pdf (linked from the nav + hero), favicon, robots.txt
 ```
 
-All copy lives in `src/data/resume.js`; update the resume there and every section follows.
-The interaction hooks are mounted once from `App.jsx` and operate on `[data-tilt]`,
-`[data-magnetic]` and `[data-reveal]` attributes, so sections stay declarative.
-Motion respects `prefers-reduced-motion` throughout.
+Edit `src/data/resume.js` to update roles, skills, project outcomes and contact information.
+The contact form opens a draft in the visitor's email client. The illustration respects
+`prefers-reduced-motion`.
